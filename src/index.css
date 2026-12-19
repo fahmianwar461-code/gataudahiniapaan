@@ -1147,3 +1147,194 @@ button:focus-visible { outline: 3px solid #ffc37d; outline-offset: 4px; }
 .mailbox-bgm-toggle:focus-visible {
   background: #ffe3c4;
 }
+
+/* Stage 3 Photostrip Result Builder */
+.photostrip-card {
+  margin: 2rem auto 0;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 2px solid #f4d6ad;
+  background: #3b1729eb;
+  box-shadow: 9px 12px 0 #210d1666;
+}
+
+.photostrip-header {
+  margin-bottom: 1.2rem;
+}
+
+.photostrip-header h3 {
+  margin: .3rem 0 0;
+  color: #ffe4c5;
+  font: 500 clamp(1.5rem, 3.5vw, 2.2rem)/1.05 'Cormorant Garamond', serif;
+}
+
+.photostrip-layout {
+  display: grid;
+  grid-template-columns: minmax(170px, 230px) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.photostrip-preview-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.photostrip-preview {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1 / 3;
+  overflow: hidden;
+  background: #1b0f18;
+  box-shadow: 7px 10px 16px #160910aa;
+}
+
+.photostrip-slot {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #f6d6ad;
+  background: #2e1826;
+  font: 700 .78rem 'Special Elite', monospace;
+}
+
+.photostrip-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photostrip-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.photostrip-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.photostrip-label {
+  margin: 0 0 .55rem;
+  color: #f6bd9f;
+  font: .74rem 'Special Elite', monospace;
+}
+
+.photostrip-templates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.photostrip-template-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem;
+  border: 2px solid #d9959366;
+  border-radius: 10px;
+  color: #ffe8d1;
+  background: #260f1daa;
+  font: .62rem/1.25 'Special Elite', monospace;
+  text-align: center;
+  transition: border-color .2s, transform .15s, background .2s;
+}
+
+.photostrip-template-btn img {
+  display: block;
+  width: 100%;
+  max-width: 68px;
+  aspect-ratio: 1 / 3;
+  object-fit: contain;
+  background: #1b0f18;
+  border-radius: 4px;
+}
+
+.photostrip-template-btn.is-active {
+  border-color: #f6d6ad;
+  background: #532138;
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px #f6d6ad55;
+}
+
+.photostrip-slot-selectors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+}
+
+.photostrip-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.photostrip-select-field span {
+  color: #ffe4c5;
+  font: .66rem 'Special Elite', monospace;
+}
+
+.photostrip-select-field select {
+  width: 100%;
+  border: 1px solid #d99593;
+  border-radius: 8px;
+  padding: .45rem .5rem;
+  color: #fff6e8;
+  background: #260f1d;
+  font: .72rem 'Special Elite', monospace;
+}
+
+.photostrip-save-btn {
+  align-self: flex-start;
+  padding: .7rem 1.35rem;
+  font-size: .78rem;
+}
+
+.photostrip-save-btn:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.photostrip-hint,
+.photostrip-status {
+  margin: 0;
+  color: #f8d8c2;
+  font: .7rem/1.4 'Special Elite', monospace;
+}
+
+.photostrip-status {
+  color: #b7f5c4;
+}
+
+@media (max-width: 700px) {
+  .photostrip-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .photostrip-preview {
+    max-width: 210px;
+  }
+  .photostrip-controls {
+    width: 100%;
+  }
+  .photostrip-templates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .photostrip-slot-selectors {
+    grid-template-columns: 1fr;
+  }
+  .photostrip-save-btn {
+    align-self: stretch;
+    text-align: center;
+  }
+}

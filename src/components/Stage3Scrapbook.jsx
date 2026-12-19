@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import ScratchPolaroid from './ScratchPolaroid';
 import ScratchLetterNote from './ScratchLetterNote';
 import PolaroidPhotobooth from './PolaroidPhotobooth';
+import PhotostripBuilder from './PhotostripBuilder';
 import MemoryMap from './MemoryMap';
 import CursorSplash from './CursorSplash';
 import CursorStickerTrail from './CursorStickerTrail';
@@ -236,6 +237,7 @@ export default function Stage3Scrapbook({ onReplay }) {
           onResetSlot={handleResetPhoto}
         />
         <div className="stage3-polaroid-grid">{polaroidPhotos.map((photo, index) => <ScratchPolaroid key={`${photo.alt}-${index}`} {...photo} stickerSrc={polaroidStickers[index].src} stickerSide={polaroidStickers[index].side} flowerStickerSrc={polaroidFlowerStickers[index].src} flowerStickerSide={polaroidFlowerStickers[index].side} />)}</div>
+        <PhotostripBuilder photos={polaroidPhotos} />
       </section>
       <section className="stage3-letter-note" aria-label="Surat Dear You">
         <ScratchLetterNote src={letterPaper} alt="Dear You, surat berisi pesan dan ilustrasi kucing" />

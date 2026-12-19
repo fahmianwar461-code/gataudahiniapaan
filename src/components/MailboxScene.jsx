@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import CursorSplash from './CursorSplash';
 import CursorStickerTrail from './CursorStickerTrail';
 
@@ -17,36 +17,10 @@ export default function MailboxScene({ onOpen, deliveryDuration = 1450 }) {
   const [isSealed, setIsSealed] = useState(false);
   const [isMailboxMoving, setIsMailboxMoving] = useState(false);
   const [draggedStamp, setDraggedStamp] = useState(null);
-  const [bgmMuted, setBgmMuted] = useState(false);
-  const bgmRef = useRef(null);
   const slotRefs = useRef([]);
   const envelopeRef = useRef(null);
   const openedRef = useRef(false);
   const onOpenRef = useRef(onOpen);
-
-  useEffect(() => {
-    const audio = bgmRef.current;
-    if (!audio) return undefined;
-    audio.volume = 0.45;
-    if (!bgmMuted) {
-      const p = audio.play?.();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    } else {
-      audio.pause?.();
-    }
-    return undefined;
-  }, [bgmMuted]);
-
-  useEffect(() => () => {
-    bgmRef.current?.pause?.();
-  }, []);
-
-  const ensureBgmPlaying = useCallback(() => {
-    const audio = bgmRef.current;
-    if (!audio || bgmMuted || !audio.paused) return;
-    const p = audio.play?.();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
-  }, [bgmMuted]);
 
   useEffect(() => {
     onOpenRef.current = onOpen;
@@ -113,16 +87,7 @@ export default function MailboxScene({ onOpen, deliveryDuration = 1450 }) {
   };
 
   return (
-    <main className="mailbox-scene scene-shell" onPointerDown={ensureBgmPlaying} onKeyDown={ensureBgmPlaying}>
-      <audio ref={bgmRef} src="/assets/SOUNDPAGE.mpeg" loop autoPlay preload="auto" muted={bgmMuted} />
-      <button
-        type="button"
-        className="mailbox-bgm-toggle"
-        onClick={() => setBgmMuted((m) => !m)}
-        aria-label={bgmMuted ? 'Nyalakan musik latar' : 'Matikan musik latar'}
-      >
-        {bgmMuted ? '🔇 Backsound OFF' : '🔊 Backsound ON'}
-      </button>
+    <main className="mailbox-scene scene-shell">
       <CursorSplash />
       <CursorStickerTrail />
       <div className="mailbox-garden-wash" aria-hidden="true" />

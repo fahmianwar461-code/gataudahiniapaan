@@ -113,6 +113,14 @@ describe('Stage3Scrapbook', () => {
         'data:image/png;base64,photobooth-test',
       );
       expect(screen.getByText('Foto sempro bareng!')).toBeInTheDocument();
+
+      // Photostrip templates & save button become active
+      expect(screen.getByRole('region', { name: /hasil photobooth dan template strip/i })).toBeInTheDocument();
+      const templates = screen.getAllByRole('radio');
+      expect(templates).toHaveLength(4);
+      fireEvent.click(screen.getByRole('radio', { name: /favorite person/i }));
+      expect(screen.getByRole('radio', { name: /favorite person/i })).toHaveAttribute('aria-checked', 'true');
+      expect(screen.getByRole('button', { name: /simpan hasil foto strip/i })).toBeEnabled();
     } finally {
       window.FileReader = OriginalFileReader;
     }
